@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us | FastYum</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* تحسينات سريعة على النموذج */
+    .contact-section {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 2px solid #ff8c00;
+      border-radius: 10px;
+      background-color: #fff8f0;
+    }
+
+    .contact-section h2 {
+      text-align: center;
+      color: #ff4500;
+    }
+
+    .contact-form .form-group {
+      margin-bottom: 15px;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .contact-form input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .contact-form button {
+      padding: 10px 20px;
+      background-color: #ff4500;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+      font-size: 16px;
+    }
+
+    .contact-form button:hover {
+      background-color: #ff6347;
+    }
+
+    .confirmation-message {
+      text-align: center;
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🍔 FastYum</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="menu.html">Menu</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="track.html">Track Order</a>
+    </nav>
+  </header>
+
+  <section class="contact-section">
+    <h2>Contact Information</h2>
+    <form class="contact-form" id="orderForm">
+      <div class="form-group">
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required pattern="[0-9]{10,15}">
+      </div>
+      <div class="form-group">
+        <label for="address">Delivery Location:</label>
+        <input type="text" id="address" name="address" placeholder="Enter your address" required>
+      </div>
+      <button type="submit">Submit Order Info</button>
+      <div class="confirmation-message" id="confirmationMessage">
+        ✅ Your order info has been submitted successfully!
+      </div>
+    </form>
+  </section>
+
+  <section class="about-section">
+    <h1>Contact Us</h1>
+    <div class="about-content">
+      <div class="text">
+        <p>We’d love to hear from you! Reach us through:</p>
+        <ul>
+          <li>📞 Phone: +123-456-7890</li>
+          <li>📧 Email: contact@fastyum.com</li>
+          <li>📍 Location: FastYum HQ, Food Street, Yum City</li>
+        </ul>
+
+        <h3>Business Hours</h3>
+        <ul>
+          <li>Mon–Thu: 10am – 10pm</li>
+          <li>Fri–Sun: 10am – Midnight</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 FastYum. All rights reserved.</p>
+    <div class="social">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">TikTok</a>
+    </div>
+  </footer>
+
+  <script>
+    // التعامل مع إرسال النموذج بدون إعادة تحميل الصفحة
+    const form = document.getElementById('orderForm');
+    const confirmationMessage = document.getElementById('confirmationMessage');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // يمنع إعادة تحميل الصفحة
+
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+
+      if(phone && address) {
+        // عرض رسالة تأكيد
+        confirmationMessage.style.display = 'block';
+
+        // إعادة تعيين النموذج بعد ثانيتين
+        setTimeout(() => {
+          form.reset();
+          confirmationMessage.style.display = 'none';
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
